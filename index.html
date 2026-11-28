@@ -12,6 +12,8 @@ developer, HTML">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dawit Woldtinsae | Portfolio</title>
     <link rel="icon" type="image/png" href="images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header> 
@@ -19,9 +21,8 @@ developer, HTML">
     <h1>dawit woldtinsae</h1> 
     <img src="images/profile.jpg" alt="Portrait of Dawit Woldtinsae smiling" 
          title="dawit woldtinsae" width="200" height="200"> 
-    <p>Software Engineering student and aspiring web developer.</p>
-    <button type="button" 
-onclick="document.getElementById('hireDialog').showModal()">Hire me</button> 
+    <p class="tagline">Software Engineering student and aspiring web developer.</p>
+    <button type="button" class="btn" onclick="document.getElementById('hireDialog').showModal()">Hire me</button> 
 <dialog id="hireDialog"> 
 <h2>Available for internships</h2> 
 <p>I am available for internships and freelance web projects from June 2027.</p> 
@@ -31,11 +32,11 @@ download>download my CV</a>.</p>
 onclick="document.getElementById('hireDialog').close()">Close</button> 
 </dialog>
     <nav> 
-        <a href="#about">About</a> | 
-        <a href="#skills">Skills</a> | 
-        <a href="#projects">Projects</a> | 
-        <a href="#education">Education</a> | 
-        <a href="#contact">Contact</a> | 
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
         <a href="projects.html">All Projects</a> 
     </nav>  
 </header>
@@ -76,16 +77,16 @@ onclick="document.getElementById('hireDialog').close()">Close</button>
 
     <p>Book I am reading: <cite>Clean Code</cite> by Robert C. Martin</p>
     <h3>A talk I recommend</h3> 
-<iframe src="<iframe width="560" height="315" src="https://www.youtube.com/embed/f735_vgih8g?si=LV1fHMNFwazzy2mH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>" 
-        width="560" height="315" 
-        title="YouTube video: name of the talk" 
-        allowfullscreen> 
-</iframe> 
-    <h2 id="skills">Skills</h2>
+<iframe src="https://www.youtube.com/embed/f735_vgih8g" width="560" height="315"
+        title="YouTube video: a talk I recommend" allowfullscreen></iframe> 
+    </section>
+
+    <section id="skills">
+    <h2>Skills</h2>
 
     <ul>
         <li>Programming Languages
-            <ul type="square">
+            <ul>
                 <li>Python</li>
                 <li>C++</li>
                 <li>Java</li>
@@ -93,7 +94,7 @@ onclick="document.getElementById('hireDialog').close()">Close</button>
         </li>
 
         <li>Web Development
-            <ul type="circle">
+            <ul>
                 <li>HTML</li>
                 <li>CSS (learning)</li>
                 <li>JavaScript (next)</li>
@@ -125,7 +126,7 @@ optimum="1">20%</meter>
 </p> 
     <h3>My Learning Roadmap</h3>
 
-    <ol type="1">
+    <ol>
         <li>HTML structure and content</li>
         <li>CSS layout and design</li>
         <li>JavaScript and the DOM</li>
@@ -145,11 +146,12 @@ optimum="1">20%</meter>
         <dt>Git and GitHub</dt>
         <dd>Saves versions of my code and shares my projects online.</dd>
     </dl>
+    </section>
 
-    <hr>
+    <section id="projects">
+    <h2>Projects</h2>
 
-    <h2 id="projects">Projects</h2>
-
+    <article class="card">
     <h3>1. Simple Calculator</h3>
 
     <img src="images/project-calculator.png"
@@ -165,7 +167,9 @@ optimum="1">20%</meter>
         <p><strong>Features:</strong> Addition, subtraction, multiplication and division.</p>
         <p><strong>Confirmation:</strong> Project details displayed successfully.</p>
     </details>
+    </article>
 
+    <article class="card">
     <h3>2. Library Management System</h3>
 
     <img src="images/project-library.png"
@@ -181,7 +185,9 @@ optimum="1">20%</meter>
         <p><strong>Features:</strong> Borrowing, returning and managing books.</p>
         <p><strong>Confirmation:</strong> Project details displayed successfully.</p>
     </details>
+    </article>
 
+    <article class="card">
     <h3>3. Football Hydration Break Analysis</h3>
 
     <img src="images/project-hydration.png"
@@ -204,7 +210,9 @@ optimum="1">20%</meter>
            breaks against a no-break control group.</p>
         <p><strong>Confirmation:</strong> Project details displayed successfully.</p>
     </details>
+    </article>
 
+    <article class="card">
     <h3>4. Netflix Content Evolution</h3>
 
     <img src="images/project-netflix.png"
@@ -237,6 +245,7 @@ optimum="1">20%</meter>
             Fourth project added and its inspection panel is working.
         </p>
     </details>
+    </article>
 
     <p>
         <a href="projects.html">See all my projects →</a>
@@ -266,19 +275,19 @@ int main() {
     cout &lt;&lt; "Hello, World!" &lt;&lt; endl;
     return 0;
 }</code></pre>
+    </section>
 
-    <hr>
-
-    <h2 id="education">Education</h2>
+    <section id="education">
+    <h2>Education</h2>
 
     <h3>BSc in Software Engineering</h3>
 
-    <abbr title="Addis Ababa Science and Technology University">AASTU</abbr>  
+    <p><abbr title="Addis Ababa Science and Technology University">AASTU</abbr>  
    <time datetime="2024-09">September 2024</time> – present</p> 
-<label for="degree">Degree progress:</label> 
+<p><label for="degree">Degree progress:</label> 
 <progress id="degree" value="40" max="100">40%</progress> 40% 
 </p> 
-    <table border="1" cellpadding="8" cellspacing="0">
+    <table>
 
         <caption>Academic Record — BSc in Software Engineering</caption>
 
@@ -379,10 +388,10 @@ int main() {
     </table>
 
     <p><small>Note: Grades are illustrative examples, not verified official results.</small></p>
+    </section>
 
-    <hr>
-
-    <h2 id="contact">Contact</h2>
+    <section id="contact">
+    <h2>Contact</h2>
 
     <p>
         Address:<br>
@@ -446,10 +455,9 @@ int main() {
 
     </map>
     <h3>Where I study</h3> 
-<iframe src="<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d31535.530583748714!2d38.7989885!3d8.8850478!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b82a7e392203f%3A0xb05f440eacc98f9f!2sAddis%20Ababa%20Science%20and%20Technology%20University!5e0!3m2!1sen!2set!4v1793803587210!5m2!1sen!2set" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>" 
-width="600" height="300" 
-title="Map of my university campus"> 
-</iframe>
+<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d31535.530583748714!2d38.7989885!3d8.8850478!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b82a7e392203f%3A0xb05f440eacc98f9f!2sAddis%20Ababa%20Science%20and%20Technology%20University!5e0!3m2!1sen!2set!4v1793803587210!5m2!1sen!2set"
+        width="600" height="300" loading="lazy"
+        title="Map of my university campus" allowfullscreen></iframe>
 <h3>Send me a message</h3> 
 <form action="thank-you.html" method="get"> 
  
@@ -463,8 +471,8 @@ title="Map of my university campus">
         <label for="email">Email:</label> 
         <input type="email" id="email" name="email"> 
     </fieldset> 
- <button type="submit">Send Message</button> 
-<button type="reset">Clear</button> 
+ <button type="submit" class="btn">Send Message</button> 
+<button type="reset" class="btn btn-secondary">Clear</button> 
 </form>
 <fieldset> 
     <legend>Project Details</legend> 
@@ -524,6 +532,7 @@ title="Map of my university campus">
 <input type="checkbox" id="copy" name="copy" value="yes"> 
 <label for="copy">Send me a copy of this message</label> 
 </fieldset>
+    </section>
 </main>
 <footer> 
     <p>Copyright 2026 Dawit Woldtinsae. All rights reserved.</p> 
@@ -535,7 +544,7 @@ title="Map of my university campus">
     const ctx = canvas.getContext('2d'); 
  
     // 1. Blue square background: x, y, width, height 
-    ctx.fillStyle = "#1f5fa8"; 
+    ctx.fillStyle = "hsl(14, 90%, 58%)"; 
     ctx.fillRect(0, 0, 120, 120); 
  
     // 2. White circle: centre x, centre y, radius, start angle, end angle 
@@ -545,7 +554,7 @@ title="Map of my university campus">
     ctx.fill(); 
  
     // 3. Initials in the middle 
-    ctx.fillStyle = "#1f5fa8"; 
+    ctx.fillStyle = "hsl(14, 90%, 58%)"; 
     ctx.font = "bold 36px Arial"; 
     ctx.textAlign = "center"; 
     ctx.textBaseline = "middle"; 

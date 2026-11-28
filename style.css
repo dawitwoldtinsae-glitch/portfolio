@@ -1,0 +1,385 @@
+/* ==========================================
+   Portfolio stylesheet — Dawit Woldtinsae
+   ========================================== */
+
+/* Palette
+   Primary   #0f766e              (teal)
+   Dark      #1c2b33              (text)
+   Muted     #5b6b73              (secondary text)
+   Accent    hsl(14, 90%, 58%)    (coral)
+   Light     #f3f7f6              (page background)
+*/
+
+
+/* ---------- Reset ---------- */
+* {
+  box-sizing: border-box; /* width includes padding and border */
+}
+
+
+/* ---------- Base ---------- */
+html {
+  font-size: 16px; /* 1rem = 16px everywhere */
+}
+
+body {
+  margin: 0; /* remove the browser's default 8px */
+  background-color: #f3f7f6; /* very light grey-green */
+  color: #1c2b33; /* hex */
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+
+/* ---------- Headings ---------- */
+h1, h2, h3 {
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+h1 {
+  color: #0f766e; /* hex */
+  font-size: 2.5rem; /* 40px */
+  text-align: center;
+  font-weight: 700; /* after the group above, so it wins */
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+  color: rgb(15, 118, 110); /* the same teal in RGB */
+  font-size: 1.8rem; /* about 29px */
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+h3 {
+  color: hsl(175, 77%, 26%); /* the same teal in HSL */
+  font-size: 1.2rem; /* about 19px */
+}
+
+mark {
+  background-color: rgba(244, 96, 52, 0.25); /* see-through coral */
+}
+
+
+/* ---------- Text, links, quotes, code ---------- */
+a {
+  color: #0f766e;
+  text-decoration: none; /* removes the underline */
+}
+
+blockquote {
+  font-size: 1.2em; /* 1.2 x the size of its parent */
+  font-style: italic;
+}
+
+code, pre {
+  font-family: 'Courier New', monospace;
+}
+
+
+/* ---------- Layout ---------- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: 3rem;
+}
+
+section,
+aside {
+  margin: 2rem 0;
+  padding: 1.5rem;
+}
+
+aside,
+blockquote {
+  border-left: 6px solid hsl(14, 90%, 58%); /* accent coral */
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.5rem;
+}
+
+
+/* ---------- Header images (logo and photo) ---------- */
+#logo,
+header img {
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+header img {
+  border: 4px solid white;
+  border-radius: 50%; /* rounds the corners into a circle */
+}
+
+
+/* ---------- Menu ---------- */
+nav a {
+  display: inline-block; /* so vertical padding works */
+  padding: 0.5rem 1rem;
+  margin: 0.25rem;
+  border: 2px solid #0f766e;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+
+/* ---------- Components ---------- */
+.tagline {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #5b6b73;
+  letter-spacing: 1px;
+}
+
+.btn {
+  background-color: #0f766e;
+  color: white;
+  font-family: inherit; /* buttons do not inherit fonts by default */
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  padding: 0.6rem 1.2rem;
+  margin: 0.5rem 0.25rem 0 0;
+}
+
+.btn-secondary {
+  background-color: #5b6b73;
+}
+
+[class*="btn"] {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card {
+  background-color: white;
+  padding: 1rem 1.5rem;
+  margin: 1rem 0;
+  border: 1px solid #cfdcd9;
+  border-left: 4px solid hsl(14, 90%, 58%); /* accent edge on the left only */
+}
+
+.card > p {
+  color: #5b6b73; /* only paragraphs directly inside a card */
+}
+
+.card img,
+video {
+  display: block;
+  max-width: 100%; /* never wider than the card */
+  height: auto; /* keep the proportions */
+}
+
+iframe {
+  display: block;
+  max-width: 100%; /* no height: auto here, iframes have no natural height */
+  border: 0;
+}
+
+/* first paragraph after each section heading */
+h2 + p {
+  font-size: 1.1rem;
+}
+
+h2 + p::first-line {
+  font-weight: 600;
+}
+
+abbr[title] {
+  cursor: help;
+  text-decoration: underline dotted;
+}
+
+
+/* ---------- Forms ---------- */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  border: 2px solid #0f766e;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.4rem;
+}
+
+fieldset {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 2px solid #cfdcd9;
+}
+
+/* every label after a legend in the same fieldset */
+legend ~ label {
+  font-weight: 600;
+}
+
+/* line up the skill-level labels */
+label[for^="lvl"] {
+  display: inline-block;
+  width: 7rem;
+}
+
+
+/* ---------- Tables ---------- */
+table {
+  border-collapse: collapse; /* one line between cells, like cellspacing="0" */
+  margin: 1rem 0;
+  background-color: white;
+}
+
+th,
+td {
+  border: 1px solid #bfd0cc; /* like border="1" */
+  padding: 0.5rem 0.75rem; /* like cellpadding */
+}
+
+caption {
+  font-weight: 600;
+  padding: 0.5rem;
+}
+
+/* striped rows */
+tbody tr:nth-child(even) {
+  background-color: #ecf4f2;
+}
+
+
+/* ---------- Lists ---------- */
+ul ul {
+  list-style-type: square; /* like type="square" */
+}
+
+/* first step of every ordered list */
+ol li:first-child {
+  font-weight: 600;
+}
+
+
+/* ---------- Link icons ---------- */
+a[href^="https"]::after {
+  content: " ↗"; /* leaves this site */
+}
+
+a[href^="mailto"]::before {
+  content: "✉ ";
+}
+
+a[href^="tel"]::before {
+  content: "☎ ";
+}
+
+a[download]::before {
+  content: "⬇ ";
+}
+
+h2::before {
+  content: "// ";
+  color: hsl(14, 90%, 58%); /* accent coral */
+}
+
+
+/* ---------- Link states (LoVe HAte order) ---------- */
+a:link { color: #0f766e; } /* not visited yet */
+a:visited { color: #6a3fa0; } /* already visited */
+a:hover { color: hsl(14, 90%, 48%); text-decoration: underline; }
+a:active { color: #b03a2e; } /* while the mouse button is down */
+
+.btn:hover {
+  background-color: #0a5c56; /* darker teal */
+}
+
+.btn-secondary:hover {
+  background-color: #46555c;
+}
+
+.card:hover {
+  background-color: #fbfdfc;
+}
+
+
+/* ---------- Header ---------- */
+header {
+  background-image: url("../images/pattern.png"),
+                    linear-gradient(135deg, #0f766e, #0a3d3a);
+  color: white;
+}
+
+/* more specific selectors beat the earlier rules */
+header h1 {
+  color: white; /* beats h1 (1 point) */
+}
+
+header .tagline {
+  color: rgba(255, 255, 255, 0.85); /* 85% white */
+}
+
+header nav a:link,
+header nav a:visited {
+  color: white; /* beats a:link (13 points vs 11) */
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+header nav a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+header .btn {
+  background-color: hsl(14, 90%, 58%);
+  color: #1c2b33;
+}
+
+header .btn:hover {
+  background-color: hsl(14, 90%, 48%); /* .btn:hover would turn it teal */
+}
+
+
+/* ---------- Contact ---------- */
+#contact {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+                    url("../images/contact-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+
+/* ---------- Quote, footer, dialog, images ---------- */
+aside,
+blockquote {
+  background-image: radial-gradient(circle at top left, #ffe9e1, white 70%);
+}
+
+footer {
+  background-color: #1c2b33;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+dialog::backdrop {
+  background-color: rgba(10, 61, 58, 0.6); /* teal-tinted dimming */
+}
+
+.card img {
+  opacity: 0.85;
+}
+
+.card:hover img {
+  opacity: 1;
+}
