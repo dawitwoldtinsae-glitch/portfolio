@@ -2,13 +2,28 @@
    Portfolio stylesheet — Dawit Woldtinsae
    ========================================== */
 
-/* Palette
-   Primary   #0f766e              (teal)
-   Dark      #1c2b33              (text)
-   Muted     #5b6b73              (secondary text)
-   Accent    hsl(14, 90%, 58%)    (coral)
-   Light     #f3f7f6              (page background)
-*/
+/* ---------- Variables ---------- */
+:root {
+  --primary: #0f766e;
+  --primary-dark: #0a3d3a;
+  --primary-hover: #0a5c56;
+  --on-primary: white;
+  --hero-from: #0f766e;
+  --hero-to: var(--primary-dark);
+  --accent: hsl(14, 90%, 58%);
+  --text: #1c2b33;
+  --muted: #5b6b73;
+  --bg: #f3f7f6;
+  --surface: white;
+  --surface-hover: #fbfdfc;
+  --stripe: #ecf4f2;
+  --border: #cfdcd9;
+  --visited: #6a3fa0;
+  --overlay: rgba(255, 255, 255, 0.88);
+  --glow: #ffe9e1;
+  --space: 1rem;
+  --radius: 0.5rem;
+}
 
 
 /* ---------- Reset ---------- */
@@ -24,8 +39,8 @@ html {
 
 body {
   margin: 0; /* remove the browser's default 8px */
-  background-color: #f3f7f6; /* very light grey-green */
-  color: #1c2b33; /* hex */
+  background-color: var(--bg); /* very light grey-green */
+  color: var(--text);
   font-family: 'DM Sans', Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
@@ -39,7 +54,7 @@ h1, h2, h3 {
 }
 
 h1 {
-  color: #0f766e; /* hex */
+  color: var(--primary); /* hex */
   font-size: 2.5rem; /* 40px */
   text-align: center;
   font-weight: 700; /* after the group above, so it wins */
@@ -47,14 +62,14 @@ h1 {
 }
 
 h2 {
-  color: rgb(15, 118, 110); /* the same teal in RGB */
+  color: var(--primary); /* the same teal in RGB */
   font-size: 1.8rem; /* about 29px */
   text-transform: uppercase;
   letter-spacing: 2px;
 }
 
 h3 {
-  color: hsl(175, 77%, 26%); /* the same teal in HSL */
+  color: var(--primary); /* the same teal in HSL */
   font-size: 1.2rem; /* about 19px */
 }
 
@@ -65,7 +80,7 @@ mark {
 
 /* ---------- Text, links, quotes, code ---------- */
 a {
-  color: #0f766e;
+  color: var(--primary);
   text-decoration: none; /* removes the underline */
 }
 
@@ -83,7 +98,7 @@ code, pre {
 main {
   max-width: 900px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--space);
 }
 
 header {
@@ -105,7 +120,7 @@ aside {
 
 aside,
 blockquote {
-  border-left: 6px solid hsl(14, 90%, 58%); /* accent coral */
+  border-left: 6px solid var(--accent); /* accent coral */
 }
 
 blockquote {
@@ -132,7 +147,7 @@ nav a {
   display: inline-block; /* so vertical padding works */
   padding: 0.5rem 1rem;
   margin: 0.25rem;
-  border: 2px solid #0f766e;
+  border: 2px solid var(--primary);
   font-weight: 600;
   text-transform: uppercase;
   font-size: 0.9rem;
@@ -143,13 +158,14 @@ nav a {
 .tagline {
   text-align: center;
   font-size: 1.2rem;
-  color: #5b6b73;
+  color: var(--muted);
   letter-spacing: 1px;
 }
 
 .btn {
-  background-color: #0f766e;
-  color: white;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--radius);
   font-family: inherit; /* buttons do not inherit fonts by default */
   font-size: 1rem;
   border: none;
@@ -160,6 +176,7 @@ nav a {
 
 .btn-secondary {
   background-color: #5b6b73;
+  color: white;
 }
 
 [class*="btn"] {
@@ -168,15 +185,16 @@ nav a {
 }
 
 .card {
-  background-color: white;
+  background-color: var(--surface);
+  border-radius: var(--radius);
   padding: 1rem 1.5rem;
   margin: 1rem 0;
-  border: 1px solid #cfdcd9;
-  border-left: 4px solid hsl(14, 90%, 58%); /* accent edge on the left only */
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); /* accent edge on the left only */
 }
 
 .card > p {
-  color: #5b6b73; /* only paragraphs directly inside a card */
+  color: var(--muted); /* only paragraphs directly inside a card */
 }
 
 .card img,
@@ -214,16 +232,18 @@ input[type="number"],
 input[type="date"],
 select,
 textarea {
-  border: 2px solid #0f766e;
+  border: 2px solid var(--primary);
   font-family: inherit;
   font-size: 1rem;
   padding: 0.4rem;
+  background-color: var(--surface);
+  color: var(--text);
 }
 
 fieldset {
   margin: 0 0 1rem;
   padding: 1rem;
-  border: 2px solid #cfdcd9;
+  border: 2px solid var(--border);
 }
 
 /* every label after a legend in the same fieldset */
@@ -242,12 +262,12 @@ label[for^="lvl"] {
 table {
   border-collapse: collapse; /* one line between cells, like cellspacing="0" */
   margin: 1rem 0;
-  background-color: white;
+  background-color: var(--surface);
 }
 
 th,
 td {
-  border: 1px solid #bfd0cc; /* like border="1" */
+  border: 1px solid var(--border); /* like border="1" */
   padding: 0.5rem 0.75rem; /* like cellpadding */
 }
 
@@ -258,7 +278,7 @@ caption {
 
 /* striped rows */
 tbody tr:nth-child(even) {
-  background-color: #ecf4f2;
+  background-color: var(--stripe);
 }
 
 
@@ -292,18 +312,18 @@ a[download]::before {
 
 h2::before {
   content: "// ";
-  color: hsl(14, 90%, 58%); /* accent coral */
+  color: var(--accent); /* accent coral */
 }
 
 
 /* ---------- Link states (LoVe HAte order) ---------- */
-a:link { color: #0f766e; } /* not visited yet */
-a:visited { color: #6a3fa0; } /* already visited */
+a:link { color: var(--primary); } /* not visited yet */
+a:visited { color: var(--visited); } /* already visited */
 a:hover { color: hsl(14, 90%, 48%); text-decoration: underline; }
 a:active { color: #b03a2e; } /* while the mouse button is down */
 
 .btn:hover {
-  background-color: #0a5c56; /* darker teal */
+  background-color: var(--primary-hover); /* darker teal */
 }
 
 .btn-secondary:hover {
@@ -311,14 +331,14 @@ a:active { color: #b03a2e; } /* while the mouse button is down */
 }
 
 .card:hover {
-  background-color: #fbfdfc;
+  background-color: var(--surface-hover);
 }
 
 
 /* ---------- Header ---------- */
 header {
   background-image: url("../images/pattern.png"),
-                    linear-gradient(135deg, #0f766e, #0a3d3a);
+                    linear-gradient(135deg, var(--hero-from), var(--hero-to));
   color: white;
 }
 
@@ -331,18 +351,18 @@ header .tagline {
   color: rgba(255, 255, 255, 0.85); /* 85% white */
 }
 
-header nav a:link,
-header nav a:visited {
-  color: white; /* beats a:link (13 points vs 11) */
+nav a:link,
+nav a:visited {
+  color: white; /* beats a:link (12 points vs 11) */
   border-color: rgba(255, 255, 255, 0.6);
 }
 
-header nav a:hover {
+nav a:hover {
   background-color: rgba(255, 255, 255, 0.15);
 }
 
 header .btn {
-  background-color: hsl(14, 90%, 58%);
+  background-color: var(--accent);
   color: #1c2b33;
 }
 
@@ -353,7 +373,7 @@ header .btn:hover {
 
 /* ---------- Contact ---------- */
 #contact {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+  background-image: linear-gradient(var(--overlay), var(--overlay)),
                     url("../images/contact-bg.jpg");
   background-size: cover;
   background-position: center;
@@ -364,7 +384,7 @@ header .btn:hover {
 /* ---------- Quote, footer, dialog, images ---------- */
 aside,
 blockquote {
-  background-image: radial-gradient(circle at top left, #ffe9e1, white 70%);
+  background-image: radial-gradient(circle at top left, var(--glow), var(--surface) 70%);
 }
 
 footer {
@@ -382,4 +402,371 @@ dialog::backdrop {
 
 .card:hover img {
   opacity: 1;
+}
+
+
+/* ==========================================
+   Chapter 3 Part II
+   ========================================== */
+
+/* ---------- Lab 21: Float and overflow ---------- */
+.screenshot {
+  float: left;
+  width: 45%;
+  margin: 0 1.5rem 1rem 0; /* space on the right and below, where the text is */
+}
+
+.card h3,
+.card details {
+  clear: both; /* start below the floated image */
+}
+
+.card {
+  overflow: auto; /* the card grows to wrap around its floated image */
+}
+
+pre {
+  background-color: #1c2b33; /* stays dark in every mode */
+  color: #e4e9f0;
+  padding: 1rem;
+  overflow: auto;
+}
+
+
+/* ---------- Lab 22: Position, z-index, centring ---------- */
+html {
+  scroll-padding-top: 4.5rem; /* anchor jumps stop below the sticky menu */
+}
+
+body > nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--primary-dark);
+  text-align: center;
+  padding: 0.5rem;
+}
+
+nav a:hover {
+  position: relative; /* lifts the link 3px; the gap stays behind */
+  top: -3px;
+}
+
+a.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 100;
+  background-color: var(--accent);
+  color: #1c2b33;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+.card {
+  position: relative; /* the badge is placed against the card */
+}
+
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background-color: var(--accent);
+  color: #1c2b33;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+}
+
+.thanks-page {
+  position: relative;
+  min-height: 60vh; /* 60% of the window height */
+}
+
+.thanks-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 420px;
+  padding: 2rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+
+/* ---------- Lab 23: Flexbox ---------- */
+header {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+#logo,
+header img {
+  margin: 0; /* flexbox handles the centring now */
+}
+
+.hero-text,
+.hero-text h1,
+.hero-text .tagline {
+  text-align: left;
+}
+
+.hero-text h1 {
+  margin: 0 0 0.5rem;
+}
+
+body > nav {
+  display: flex;
+  flex-flow: row wrap; /* direction + wrap in one line */
+  justify-content: center;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; /* first item left, last item right */
+  align-items: center;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+footer p:only-child {
+  margin: 0.25rem auto; /* pages with one footer line keep it centred */
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contact-links p {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+
+/* ---------- Lab 24: Grid ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.project-grid .card {
+  margin: 0; /* the gap does the spacing now */
+}
+
+/* four cards in three columns: let the last one take the whole row */
+@media (min-width: 901px) {
+  .project-grid .card:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2rem;
+  row-gap: 1rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr; /* dt and dd are the grid items */
+  column-gap: 1rem;
+}
+
+dd {
+  margin-left: 0;
+}
+
+
+/* ---------- Lab 26: Responsive design ---------- */
+img {
+  max-width: 100%; /* never wider than its container */
+  height: auto;
+}
+
+fieldset {
+  min-width: 0; /* fieldsets refuse to shrink by default */
+}
+
+select,
+textarea {
+  max-width: 100%;
+}
+
+.table-wrap {
+  overflow-x: auto; /* the table scrolls inside its own box */
+}
+
+dialog {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+  }
+
+  .hero-text,
+  .hero-text h1,
+  .hero-text .tagline {
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .project-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .screenshot {
+    float: none;
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+
+  section,
+  aside {
+    padding: 1rem;
+  }
+
+  nav a {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  footer {
+    flex-direction: column;
+  }
+}
+
+/* big enough for a finger */
+@media (pointer: coarse) {
+  .btn,
+  nav a {
+    min-height: 44px;
+  }
+}
+
+/* dark mode: only the variable values change */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --primary: #4fd1c5; /* lighter teal reads better on dark */
+    --primary-hover: #7fe3d9;
+    --on-primary: #0b1f1d;
+    --text: #e3ecea;
+    --muted: #9db0ad;
+    --bg: #0e1717;
+    --surface: #162323;
+    --surface-hover: #1c2d2d;
+    --stripe: #1d2e2e;
+    --border: #2a3b3b;
+    --visited: #c3a6ff;
+    --overlay: rgba(14, 23, 23, 0.9);
+    --glow: #33241f;
+  }
+
+  mark {
+    color: var(--text);
+  }
+}
+
+
+/* ---------- Lab 27: Transitions and animations ---------- */
+.btn {
+  transition: background-color 0.3s ease;
+}
+
+nav a {
+  transition: background-color 0.3s ease, top 0.3s ease;
+}
+
+.card img {
+  transition: opacity 0.3s ease;
+}
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* x y blur colour */
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text {
+  animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+#logo {
+  animation: spin 1s ease-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.badge {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* respect visitors who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
